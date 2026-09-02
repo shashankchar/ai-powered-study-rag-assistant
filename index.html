@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI-Powered Study Assistant using RAG</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <aside class="sidebar" aria-label="Study material controls">
+          <div class="brand">
+            <span class="brand-mark">R</span>
+            <div>
+              <h1>Study RAG</h1>
+              <p>Grounded answers from your own notes</p>
+            </div>
+          </div>
+
+          <label class="upload-zone" for="fileInput">
+            <input id="fileInput" type="file" accept=".txt,.md,.csv,.json" multiple>
+            <span class="upload-icon">+</span>
+            <strong>Upload study material</strong>
+            <small>TXT, MD, CSV, or JSON files</small>
+          </label>
+
+          <div class="metric-grid" aria-label="Document statistics">
+            <div>
+              <span id="docCount">0</span>
+              <small>Documents</small>
+            </div>
+            <div>
+              <span id="chunkCount">0</span>
+              <small>Chunks</small>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">
+              <h2>Library</h2>
+              <button id="clearBtn" type="button" title="Clear library">Clear</button>
+            </div>
+            <ul id="docList" class="doc-list" aria-live="polite"></ul>
+            <p id="emptyLibrary" class="muted">Upload notes, textbook excerpts, lecture transcripts, or study guides to begin.</p>
+          </div>
+        </aside>
+
+        <section class="main-panel" aria-label="Question answering workspace">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow">Retrieval-Augmented Generation Prototype</p>
+              <h2>Ask questions, summarize, and generate practice prompts.</h2>
+            </div>
+            <div class="status-pill" id="statusPill">Ready</div>
+          </header>
+
+          <section class="chat-panel" aria-label="Conversation">
+            <div id="conversation" class="conversation">
+              <article class="message assistant">
+                <span>Assistant</span>
+                <p>Upload your study material, then ask a question. I will retrieve the most relevant sections and answer only from that context.</p>
+              </article>
+            </div>
+
+            <form id="questionForm" class="question-form">
+              <textarea id="questionInput" rows="3" placeholder="Ask about your uploaded material..." required></textarea>
+              <div class="form-actions">
+                <label class="provider-control" for="providerSelect">
+                  <span>AI</span>
+                  <select id="providerSelect">
+                    <option value="auto">Auto</option>
+                    <option value="ollama">Local</option>
+                    <option value="openai">OpenAI</option>
+                  </select>
+                </label>
+                <button type="button" id="summaryBtn">Summarize</button>
+                <button type="button" id="quizBtn">Practice Questions</button>
+                <button type="submit" class="primary">Ask</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="sources-panel" aria-label="Retrieved sources">
+            <div class="section-title">
+              <h2>Retrieved Context</h2>
+              <span id="retrievalHint">No query yet</span>
+            </div>
+            <div id="sources" class="sources">
+              <p class="muted">Relevant chunks will appear here with similarity scores after a question is submitted.</p>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

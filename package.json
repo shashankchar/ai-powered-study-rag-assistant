@@ -1,0 +1,16 @@
+{
+  "name": "study-rag-ai-assistant",
+  "version": "1.0.0",
+  "description": "AI-powered study assistant using retrieval-augmented generation.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "rag",
+    "study-assistant",
+    "openai"
+  ],
+  "author": "",
+  "license": "MIT"
+}
